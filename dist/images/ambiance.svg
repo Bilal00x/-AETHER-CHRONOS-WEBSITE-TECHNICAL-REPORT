@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <linearGradient id="ambBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#050508"/>
+      <stop offset="40%" stop-color="#0a0a12"/>
+      <stop offset="100%" stop-color="#050505"/>
+    </linearGradient>
+    <linearGradient id="cityLight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#c5a26f" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#c5a26f" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#ambBg)"/>
+  <!-- City skyline silhouette -->
+  <g fill="#0a0a12" stroke="#1a1a22" stroke-width="0.5">
+    <rect x="0" y="380" width="60" height="220"/>
+    <rect x="65" y="340" width="40" height="260"/>
+    <rect x="110" y="370" width="30" height="230"/>
+    <rect x="145" y="310" width="50" height="290"/>
+    <rect x="200" y="360" width="35" height="240"/>
+    <rect x="240" y="330" width="45" height="270"/>
+    <rect x="290" y="370" width="25" height="230"/>
+    <rect x="320" y="300" width="55" height="300"/>
+    <rect x="380" y="350" width="30" height="250"/>
+    <rect x="415" y="320" width="40" height="280"/>
+    <rect x="460" y="360" width="25" height="240"/>
+    <rect x="490" y="310" width="50" height="290"/>
+    <rect x="545" y="370" width="35" height="230"/>
+    <rect x="585" y="340" width="45" height="260"/>
+    <rect x="635" y="370" width="30" height="230"/>
+    <rect x="670" y="300" width="55" height="300"/>
+    <rect x="730" y="350" width="70" height="250"/>
+  </g>
+  <!-- Window lights -->
+  <g fill="#c5a26f" fill-opacity="0.15">
+    <rect x="155" y="330" width="6" height="10"/>
+    <rect x="170" y="350" width="6" height="10"/>
+    <rect x="330" y="320" width="6" height="8"/>
+    <rect x="345" y="340" width="6" height="8"/>
+    <rect x="425" y="340" width="5" height="8"/>
+    <rect x="440" y="360" width="5" height="8"/>
+    <rect x="500" y="330" width="6" height="10"/>
+    <rect x="515" y="350" width="6" height="10"/>
+    <rect x="680" y="320" width="5" height="8"/>
+    <rect x="695" y="340" width="5" height="8"/>
+  </g>
+  <g fill="#fff" fill-opacity="0.08">
+    <rect x="250" y="350" width="3" height="5"/>
+    <rect x="680" y="360" width="3" height="5"/>
+    <rect x="425" y="380" width="3" height="5"/>
+  </g>
+  <!-- Stars -->
+  <g fill="#fff">
+    <circle cx="100" cy="80" r="1" opacity="0.4"/>
+    <circle cx="250" cy="50" r="0.8" opacity="0.3"/>
+    <circle cx="400" cy="90" r="1.2" opacity="0.5"/>
+    <circle cx="550" cy="40" r="0.7" opacity="0.3"/>
+    <circle cx="680" cy="70" r="1" opacity="0.4"/>
+    <circle cx="150" cy="150" r="0.5" opacity="0.2"/>
+    <circle cx="350" cy="120" r="0.8" opacity="0.3"/>
+    <circle cx="600" cy="130" r="0.6" opacity="0.2"/>
+    <circle cx="720" cy="180" r="0.5" opacity="0.2"/>
+    <circle cx="450" cy="60" r="0.6" opacity="0.25"/>
+  </g>
+  <!-- Moon -->
+  <circle cx="620" cy="100" r="30" fill="#c5a26f" fill-opacity="0.04"/>
+  <circle cx="620" cy="100" r="25" fill="#c5a26f" fill-opacity="0.06"/>
+  <circle cx="620" cy="100" r="20" fill="#c5a26f" fill-opacity="0.08"/>
+  <!-- Light glow on buildings -->
+  <rect x="0" y="380" width="800" height="220" fill="url(#cityLight)"/>
+  <!-- Label -->
+  <text x="400" y="530" text-anchor="middle" fill="#fff" fill-opacity="0.3" font-family="sans-serif" font-size="8" letter-spacing="4">GENEVA AT NIGHT</text>
+  <text x="400" y="545" text-anchor="middle" fill="#fff" fill-opacity="0.15" font-family="sans-serif" font-size="6" letter-spacing="2">WHERE PRECISION MEETS HERITAGE</text>
+</svg>

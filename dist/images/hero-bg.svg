@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" fill="none">
+  <defs>
+    <radialGradient id="heroBg" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#0a0a14"/>
+      <stop offset="60%" stop-color="#050508"/>
+      <stop offset="100%" stop-color="#030304"/>
+    </radialGradient>
+    <linearGradient id="heroLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="transparent"/>
+      <stop offset="50%" stop-color="#c5a26f" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="transparent"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#heroBg)"/>
+  <!-- Horizontal lines -->
+  <line x1="0" y1="200" x2="1920" y2="200" stroke="url(#heroLine)" stroke-width="0.5"/>
+  <line x1="0" y1="400" x2="1920" y2="400" stroke="url(#heroLine)" stroke-width="0.3"/>
+  <line x1="0" y1="600" x2="1920" y2="600" stroke="url(#heroLine)" stroke-width="0.5"/>
+  <line x1="0" y1="800" x2="1920" y2="800" stroke="url(#heroLine)" stroke-width="0.3"/>
+  <line x1="0" y1="1000" x2="1920" y2="1000" stroke="url(#heroLine)" stroke-width="0.5"/>
+  <!-- Vertical lines -->
+  <line x1="300" y1="0" x2="300" y2="1080" stroke="url(#heroLine)" stroke-width="0.3"/>
+  <line x1="600" y1="0" x2="600" y2="1080" stroke="url(#heroLine)" stroke-width="0.2"/>
+  <line x1="960" y1="0" x2="960" y2="1080" stroke="url(#heroLine)" stroke-width="0.5"/>
+  <line x1="1320" y1="0" x2="1320" y2="1080" stroke="url(#heroLine)" stroke-width="0.2"/>
+  <line x1="1620" y1="0" x2="1620" y2="1080" stroke="url(#heroLine)" stroke-width="0.3"/>
+  <!-- Geometric accents -->
+  <circle cx="960" cy="540" r="420" stroke="#c5a26f" stroke-opacity="0.03" stroke-width="1" fill="none"/>
+  <circle cx="960" cy="540" r="350" stroke="#c5a26f" stroke-opacity="0.02" stroke-width="0.5" fill="none"/>
+  <circle cx="960" cy="540" r="280" stroke="#fff" stroke-opacity="0.02" stroke-width="0.3" fill="none"/>
+  <!-- Corner accents -->
+  <path d="M 80 80 L 80 120 M 80 80 L 120 80" stroke="#c5a26f" stroke-opacity="0.15" stroke-width="1" fill="none"/>
+  <path d="M 1840 80 L 1840 120 M 1840 80 L 1800 80" stroke="#c5a26f" stroke-opacity="0.15" stroke-width="1" fill="none"/>
+  <path d="M 80 1000 L 80 960 M 80 1000 L 120 1000" stroke="#c5a26f" stroke-opacity="0.15" stroke-width="1" fill="none"/>
+  <path d="M 1840 1000 L 1840 960 M 1840 1000 L 1800 1000" stroke="#c5a26f" stroke-opacity="0.15" stroke-width="1" fill="none"/>
+</svg>

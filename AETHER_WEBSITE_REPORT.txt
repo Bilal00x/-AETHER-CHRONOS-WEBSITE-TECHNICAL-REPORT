@@ -1,0 +1,369 @@
+══════════════════════════════════════════════════════════════════════════════
+                   AETHER CHRONOS — WEBSITE TECHNICAL REPORT
+══════════════════════════════════════════════════════════════════════════════
+
+Project  : placeholder-model-2 (Aether Chronos luxury watch showcase)
+Framework: React 19 + TypeScript + Vite 7
+Styling  : Tailwind CSS 4
+3D Engine: Three.js + React Three Fiber + Drei
+Animation: Framer Motion 12
+Icons    : Lucide React
+Build    : tsc -b && vite build (successful)
+
+══════════════════════════════════════════════════════════════════════════════
+1. PROJECT STRUCTURE
+══════════════════════════════════════════════════════════════════════════════
+
+Source Files:
+├── src/
+│   ├── main.tsx           ← Entry point
+│   ├── App.tsx            ← Main app (2,076 lines)
+│   ├── App.css            ← Styles (merged with Tailwind)
+│   └── index.css          ← Global styles, keyframes, utilities
+├── public/
+│   └── images/
+│       ├── watch-hero.svg        watch-face.svg        hero-watch.jpg
+│       ├── hero-bg.svg           ambiance.svg          detail-movement.jpg
+│       ├── material-titanium.svg material-carbon.svg   material-sapphire.svg
+│       ├── gallery-01.svg        gallery-02.svg        gallery-03.svg
+│       ├── client-1.svg          client-2.svg          client-3.svg
+├── index.html              ← Title: "AETHER CHRONOS — Luxury Timepieces"
+├── vite.config.ts
+├── package.json
+├── tsconfig.json
+├── tsconfig.app.json
+├── tsconfig.node.json
+└── eslint.config.js
+
+══════════════════════════════════════════════════════════════════════════════
+2. ALL REACT COMPONENTS
+══════════════════════════════════════════════════════════════════════════════
+
+  Component                Line    Purpose
+  ──────────────────────── ──────  ──────────────────────────────────────────
+  useScrollReveal (hook)     9    Wraps framer-motion useInView
+  Reveal                     15   Scroll-triggered fade + slide-up
+  RevealScale                30   Scroll-triggered fade + scale
+  Preloader                  46   Loading screen with progress bar
+  genParticles (fn)          85   Generates 3D particle geometry
+  genSpeeds (fn)            104   Generates particle speed array
+  ParticleField             112   3D falling gold/white particles (500)
+  WatchModel                156   Main 3D watch with exploded view & circuits
+  useMousePosition (hook)   309   Normalized mouse coordinates
+  Scene                     324   3D scene: lights + watch + particles
+  ClockWidget               370   Live digital clock HH:MM:SS (animated)
+  SocialProofToast          461   Bottom-left live activity toasts
+  ScrollProgressBar         506   Fixed top gold progress indicator
+  CurrencySelector          526   Currency dropdown (CHF/USD/EUR/GBP/AED)
+  WristWatchScene           582   3D watch on wrist with angle presets
+  WristScene                682   Wrist scene (lights + camera)
+  CinematicProductShowcase  696   MAIN APP — default export
+
+══════════════════════════════════════════════════════════════════════════════
+3. ALL SECTIONS (in page order)
+══════════════════════════════════════════════════════════════════════════════
+
+  #     Section ID     Name                   Lines       Description
+  ──── ────────────── ─────────────────────── ─────────── ──────────────────
+  —     —              Preloader               760-762     Loading animation
+  —     —              Noise Overlay           769         SVG noise texture
+  —     —              Background Layers 1-9   771-899     9 animated layers
+  —     —              Fixed Navigation        901-955     Brand + links + clock
+  1     hero           Hero                    957-1047    3D watch + tagline + scarcity badge
+  —     —              Media Features Strip    1049-1065   "As Featured In"
+  —     —              Trust Badges            1067-1087   4 badges
+  2     journey        Journey                 1089-1183   4 scroll story sections
+  3     gallery        Gallery                 1185-1223   3 image cards
+  —     —              Gradient Divider        1225-1226
+  4     customize      Interactive Customizer  1228-1272   Color picker + 3D mode toggle
+  —     —              360 Degree Wrist View   1274-1363   6-angle wrist presentation
+  5     materials      Materials Showcase      1365-1405   Titanium/Carbon/Sapphire
+  —     —              Trust Statistics        1407-1436   Counters: clients, awards, hours, satisfaction
+  —     —              Awards & Recognition    1438-1495   3 awards + press marquee
+  —     —              Why Aether              1497-1554   4 features + comparison stats
+  —     —              Craftsmanship Process   1556-1620   6-step build process (684h)
+  —     —              Founder's Vision        1622-1652   Pierre Dubois story
+  —     —              Ambiance Section        1654-1671   Geneva backdrop
+  —     —              Gradient Divider        1673-1674
+  6     testimonials   Testimonials            1676-1717   3 client quotes
+  —     —              Gradient Divider        1719-1720
+  7     timeline       Heritage Timeline       1722-1756   2012-2025 milestones
+  —     —              VIP Lead Magnet         1758-1819    Email capture for folio
+  8     faq            FAQ                     1821-1853   5 collapsible Q&A
+  —     —              Final CTA               1855-1893   Quote + Configure buttons
+  —     —              Newsletter              1895-1923   Email subscription
+  —     —              SocialProofToast        1929-1930   Live notifications
+  —     —              Floating Sticky CTA     1932-1965   Bottom bar on scroll
+  —     —              Footer                  1967-1988   Brand + cities + copyright
+  —     —              Quote Modal             1990-2072   B2B inquiry form
+
+══════════════════════════════════════════════════════════════════════════════
+4. BACKGROUND VISUAL LAYERS (z-index 0-2, fixed)
+══════════════════════════════════════════════════════════════════════════════
+
+  Layer  Description                          z-index  Animation
+  ───── ───────────────────────────────────── ──────── ─────────────────────
+  1     Rotating watch dial gear patterns      0       dial-spin (60s) + reverse (80s)
+  2     Floating golden/cyan light orbs (4)    1       float-drift (20s) + float-drift-2 (25s)
+  3     Pulsing center glow (800px radial)     1       pulse-glow (6s)
+  4     Sweeping light ray diagonal            1       ray-sweep (24s)
+  5     Tick-tock pulse lines                  1       tick-tock (2s)
+  6     Grid pattern (80px × 80px)             1       static
+  7     Hexagon pattern (SVG)                  1       static
+  8     Gold corner frame accents              1       static
+  9     Vignette radial overlay                2       static
+  —     Noise overlay (2.5% opacity)           60      static
+
+══════════════════════════════════════════════════════════════════════════════
+5. CSS ANIMATIONS & KEYFRAMES
+══════════════════════════════════════════════════════════════════════════════
+
+  Keyframe              Duration   Description
+  ───────────────────── ────────── ──────────────────────────────────────────
+  dial-spin             60s        360° rotation (gear)
+  dial-spin-reverse     80s        360° counter-rotation
+  float-drift           20s        Floating path + opacity (4 keyframes)
+  float-drift-2         25s        Alternate float path (3 keyframes)
+  pulse-glow            6s         Opacity 0.08↔0.15 + scale
+  ray-sweep             24s        Full-circle diagonal sweep
+  tick-tock             2s         Opacity 0.04↔0.08 pulse
+  shimmer               3s         Background-position sweep
+  countdown-tick        1s         Scale 1↔1.02 pulse
+  fade-in-up            0.8s       Opacity 0→1 + translateY
+  marquee               30s        translateX 0→-50%
+  glow-pulse            3s         Box-shadow gold glow 20↔40px
+  number-count          1s         Opacity 0→1 + translateY
+
+══════════════════════════════════════════════════════════════════════════════
+6. STATE VARIABLES
+══════════════════════════════════════════════════════════════════════════════
+
+  Variable           Type            Default         Purpose
+  ────────────────── ─────────────── ─────────────── ────────────────────────
+  scrollProgress     number          0              0-1 scroll progress
+  selectedColor      string          Matte Titanium  3D watch color
+  mode               'story'|'free'  story           3D interaction mode
+  showQuoteModal     boolean         false           Quote form visibility
+  formData           object          {empty}         Quote form fields
+  submitted          boolean         false           Form submitted state
+  loading            boolean         true            Preloader state
+  activeSection      number          0               Current nav section
+  wristAngle         number          0               360° view angle index
+  wristAutoRotate    boolean         true            Auto-rotation toggle
+  wristWearColor     string          Matte Titanium  Wrist view color
+
+══════════════════════════════════════════════════════════════════════════════
+7. MARKETING & CONVERSION FEATURES
+══════════════════════════════════════════════════════════════════════════════
+
+  Scarcity:
+    • "LIMITED EDITION — 247/250 PIECES" badge with animated counter
+    • Live countdown tick animation on remaining pieces
+    • Sticky bottom bar shows remaining count on scroll
+
+  Social Proof:
+    • Live toast notifications: 8 messages (configured, reserved, ordered...)
+    • Rotates every 9-15 seconds, auto-dismisses after 5s
+    • 3 client testimonials with avatars, names, locations, ratings
+    • "1,200+ subscribers" visible on newsletter
+
+  Trust Signals:
+    • Swiss Made Certificate, COSC Certified, 5-Year Warranty, Free Shipping
+    • "1,400+ clients across 32 countries" — "47 industry awards"
+    • "14,600+ hours of craftsmanship per timepiece" — "100% satisfaction"
+    • 3 awards: Geneva Watchmaking Grand Prix, Red Dot, Swiss Quality Cert
+    • Press mentions marquee (Forbes, NYT, Vogue, GQ, Monocle...)
+    • Featured in: Financial Times, Vogue, GQ, Monocle, Wallpaper, Robb Report
+
+  Comparison / Differentiation:
+    • Power Reserve: 72h (industry avg 42h)
+    • Water Resistance: 300m (industry avg 100m)
+    • Case Material: Titanium (industry avg Steel)
+    • Warranty: 5 Years (industry avg 2 Years)
+    • 4 pillars: In-House Movement, Aerospace Materials, 1,200+ configurations, 22% avg appreciation
+
+  Lead Capture:
+    • B2B Quote Modal: Name, Company, Email, Message — "4 hour response"
+    • VIP Lead Magnet: "The Aether Private Collection" digital folio (email)
+    • Newsletter: "The Aether Gazette" email subscription
+    • Form fields: Full Name, Company/Organization, Work Email, Message
+
+  Urgency / CTAs:
+    • "SCROLL TO DECONSTRUCT" — hero prompt
+    • "BEGIN THE EXPERIENCE" — scroll trigger
+    • "REQUEST PRIVATE QUOTE" — multiple placements (nav, final CTA, sticky bar)
+    • "CONFIGURE YOURS" — secondary CTA
+    • "FREE ORBIT" / "STORY MODE" toggle
+    • "ACCESS FOLIO" — lead magnet submit
+    • "SUBSCRIBE" — newsletter
+
+  Upsell / Value Adds:
+    • "0% APR over 12 months" financing
+    • "14-day satisfaction guarantee" return policy
+    • "5-year international warranty with complimentary servicing"
+    • "Bespoke program — 1,200+ possible configurations"
+    • "Over 22% average annual appreciation"
+
+══════════════════════════════════════════════════════════════════════════════
+8. DATA ARRAYS
+══════════════════════════════════════════════════════════════════════════════
+
+  Array              Entries   Content
+  ────────────────── ────────  ──────────────────────────────────────────────
+  colorOptions       3         Matte Titanium, Deep Carbon, Royal Gold
+  testimonials       3         Dr. Julian Klaus, Elena Voss, Marcus Chen
+  timeline           5         2012→2025 company milestones
+  activityMessages   8         Social proof rotating notifications
+  currencies         5         CHF, USD ($), EUR (€), GBP (£), AED (د.إ)
+  craftSteps         6         6-stage build process (684h total)
+  wristAngles        6         DIAL, PROFILE, CROWN, CASEBACK, BRACELET, TOP
+  sections           9         Hero→CTA nav mapping
+  galleryItems       3         Precision Movement, Craftsmanship, Data Flow
+  materials          3         Titanium (Grade 5), Carbon (18% Lighter), Sapphire (9H)
+  stats              4         1,400+ Clients, 47 Awards, 14,600+ Hours, 100%
+  awards             3         Geneva GP 2023, Red Dot 2022, Swiss Cert 2024
+  pressMentions      12        Forbes, NYT, WIRED, FT, GQ, Vogue, Monocle...
+  comparisonStats    4         Power Reserve, Water Resistance, Material, Warranty
+  faqItems           5         Delivery, Customization, Returns, Payment, Warranty
+
+══════════════════════════════════════════════════════════════════════════════
+9. LUCIDE ICONS USED (22 icons)
+══════════════════════════════════════════════════════════════════════════════
+
+  ChevronDown, RotateCw, MousePointer, Award, Zap, X, Star, Quote, Shield,
+  Diamond, Clock, ArrowRight, CheckCircle, Globe, Users, TrendingUp, Lock,
+  Sparkles, Crown, Medal, BarChart2, Send, ShieldIcon (aliased from Shield)
+
+══════════════════════════════════════════════════════════════════════════════
+10. INTERACTIVE FEATURES
+══════════════════════════════════════════════════════════════════════════════
+
+  1. 3D Watch Model (Three.js)
+     - Exploded view on scroll (outer shell → chassis → movement)
+     - Circuit animation with glowing rings
+     - Real-time mouse parallax in story mode
+     - Free orbit mode (OrbitControls: drag to rotate, scroll to zoom)
+     - 3 color options: Matte Titanium, Deep Carbon, Royal Gold
+
+  2. 360° Wrist View
+     - 6 camera angle presets (Dial, Profile, Crown, Caseback, Bracelet, Top)
+     - Auto-rotate mode with spinning icon
+     - 3D wrist/arm silhouette beneath the watch
+     - Color switcher (titanium/carbon/gold)
+     - Mouse parallax on each angle
+     - Smooth camera transitions between angles
+
+  3. Particle Field (500 particles)
+     - Falling gold/white particles with additive blending
+     - Slow Y-axis drift with wraparound
+     - Gentle rotation on X/Y axes
+
+  4. Social Proof Toast
+     - Rotating activity notifications
+     - Slide-in animation from left
+     - Auto-dismiss after 5 seconds
+     - Green live dot indicator
+
+  5. Clock Widget
+     - Live HH:MM:SS, 24-hour format
+     - Smooth digit flip transition per digit
+     - Blinking colon separators
+     - Current date below in muted text
+     - Drift-free: syncs to system clock every 5 minutes
+
+  6. Currency Selector
+     - 5 currencies: CHF, USD, EUR, GBP, AED
+     - Live price calculation (base: 219,000 CHF)
+     - Dropdown with flag symbols
+
+  7. Scroll Progress Bar
+     - Gold gradient bar at top of page
+     - Tracks scroll position 0→1
+
+  8. Limited Edition Counter
+     - "247 / 250 PIECES" with animated tick
+     - Visible in hero + sticky bottom bar
+     - Golden glow pulse animation
+
+  9. Quote Modal
+     - Full-screen overlay modal
+     - 4 fields: name, company, email, message
+     - Success animation with spring effect
+     - 4-hour response promise
+
+══════════════════════════════════════════════════════════════════════════════
+11. DESIGN SYSTEM
+══════════════════════════════════════════════════════════════════════════════
+
+  Colors:
+    • Background: #050505 (deep black)
+    • Text: #ffffff (white)
+    • Accent: #c5a26f (gold) / #d4b37f (light gold)
+    • Secondary: #4cc9f0 (cyan, circuit accents)
+    • Surface: #0a0a0a, #111111
+    • Borders: rgba(255,255,255,0.04) → rgba(255,255,255,0.2)
+
+  Typography:
+    • Font: system sans-serif (Tailwind default)
+    • Logo: font-semibold tracking-[3px]
+    • Headings: text-4xl→6xl, tracking-[-1.6px]→[-5.6px]
+    • Body: text-sm→text-lg, text-white/60→/70
+    • Labels: text-[8px]→[12px], tracking-[2px]→[6px]
+    • Clock: font-mono, tracking-[2px]
+
+  Spacing:
+    • Sections: py-24 (96px)
+    • Max widths: max-w-5xl, max-w-6xl, max-w-7xl
+    • Nav height: h-20
+    • Grid gaps: gap-4→gap-6
+
+  Effects:
+    • backdrop-blur-2xl on nav
+    • border-white/[0.04-0.2] for subtle separation
+    • hover:bg-white/[0.02-0.04] for interactions
+    • hover:scale-[1.03-1.05] for image zooms
+    • transition-all duration-300→700
+
+══════════════════════════════════════════════════════════════════════════════
+12. RESPONSIVE BEHAVIOR
+══════════════════════════════════════════════════════════════════════════════
+
+  Breakpoints:
+    • md: 768px+ — grid columns, desktop nav links, flex directions
+    • lg: 1024px+ — full nav visibility
+    • sm: 640px+ — horizontal form layouts
+
+  Mobile Adaptations:
+    • Nav: hides links, shows only "QUOTE" button + currency + clock
+    • Grids: 2-column stats → 4-column on desktop
+    • Timeline: left-aligned dot list on mobile → alternating on desktop
+    • Headings: smaller sizes (text-4xl instead of text-6xl)
+    • Wrist Canvas: 400px height mobile → 500px desktop
+    • Gallery: single column mobile → 3 columns desktop
+
+══════════════════════════════════════════════════════════════════════════════
+13. BUILD & PERFORMANCE
+══════════════════════════════════════════════════════════════════════════════
+
+  TypeScript:     tsc --noEmit — 0 errors
+  Build Command:  npx vite build — successful (avg 20-50s)
+  Output:
+    • dist/index.html             13.85 kB
+    • dist/assets/index.css       56.95 kB (gzip: 8.98 kB)
+    • dist/assets/index.js      1,335 kB  (gzip: 371 kB)
+  Warning:       JS bundle exceeds 500 kB (due to Three.js + Framer Motion)
+  Suggestion:    Use dynamic import() for 3D/scene components
+
+══════════════════════════════════════════════════════════════════════════════
+14. EXTERNAL DEPENDENCIES
+══════════════════════════════════════════════════════════════════════════════
+
+  No external API calls for data.
+  No CDN-hosted resources.
+  No external fonts — uses system font stack.
+  All images served locally from /public/images/.
+  All time calculations from visitor's local device clock.
+
+══════════════════════════════════════════════════════════════════════════════
+                         END OF REPORT
+══════════════════════════════════════════════════════════════════════════════
